@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Career Finder • SDG 8 — Skills Discovery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --glass: rgba(255,255,255,0.10);
+    --stroke: rgba(255,255,255,0.22);
+    --muted: rgba(255,255,255,0.8);
+    --white: #fff;
+    --radius: 18px;
+    --shadow: 0 12px 40px rgba(2,6,23,0.45);
+    --maxw: 1100px;
+
+    /* aura presets */
+    --aura-blue: radial-gradient(900px 500px at 15% 20%, #8fc7ff55, transparent 50%), radial-gradient(700px 400px at 85% 80%, #79ffe055, transparent 50%), linear-gradient(135deg,#08142b,#0f2a56 60%,#143b78);
+    --aura-pink: radial-gradient(900px 500px at 20% 18%, #ffc1e055, transparent 50%), radial-gradient(700px 400px at 82% 82%, #cda6ff55, transparent 50%), linear-gradient(135deg,#210722,#3b0f3a 60%,#5b1f69);
+    --aura-purple: radial-gradient(900px 500px at 18% 18%, #b9a5ff66, transparent 50%), radial-gradient(700px 400px at 80% 80%, #58d1ff55, transparent 50%), linear-gradient(135deg,#07112a,#1a2550 60%,#273b7a);
+    --aura-green: radial-gradient(900px 500px at 18% 18%, #7fffe066, transparent 50%), radial-gradient(700px 400px at 80% 80%, #b7ffda55, transparent 50%), linear-gradient(135deg,#05221a,#15402d 60%,#1b5a3f);
+    --aura-yellow: radial-gradient(900px 500px at 18% 18%, #fff8c655, transparent 50%), radial-gradient(700px 400px at 80% 80%, #ffd7a555, transparent 50%), linear-gradient(135deg,#2a2306,#4b3b0b 60%,#6a5210);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    color:var(--white);
+    background: var(--aura-blue);
+    transition: background 600ms ease;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  header{
+    max-width:var(--maxw);
+    margin:18px auto 0;
+    padding: 12px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .brand{display:flex; gap:12px; align-items:center}
+  .logo{
+    width:46px; height:46px; border-radius:12px;
+    background:linear-gradient(135deg,#ffffff22,#ffffff11);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff;
+  }
+  h1{margin:0; font-size:16px; font-weight:800; letter-spacing:0.3px}
+  small{display:block; margin-top:2px; color:var(--muted); font-weight:300; font-size:12px}
+
+  nav{display:flex; gap:10px}
+  .nav-btn{
+    padding:8px 12px; border-radius:999px; border:1px solid var(--stroke);
+    background:var(--glass); color:var(--white); text-decoration:none; cursor:pointer;
+    font-weight:600; font-size:13px; backdrop-filter: blur(8px);
+  }
+  main{max-width:var(--maxw); margin:16px auto 110px; padding: 0 20px}
+
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius: var(--radius); padding:18px; border:1px solid var(--stroke);
+    box-shadow: var(--shadow); backdrop-filter: blur(10px);
+  }
+
+  .hero{
+    display:grid; grid-template-columns: 1fr 420px; gap:18px; align-items:stretch;
+  }
+  .hero h2{font-family:'Playfair Display', serif; font-size: clamp(22px, 4vw, 38px); margin:0}
+  .hero p{margin:8px 0 0; color:var(--muted)}
+
+  .cta{display:flex; gap:12px; margin-top:16px; flex-wrap:wrap}
+  .big-btn{
+    padding:12px 16px; border-radius:14px; border:1px solid var(--stroke);
+    background:transparent; color:var(--white); cursor:pointer; font-weight:700;
+    backdrop-filter: blur(8px);
+  }
+
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px}
+  .tile{padding:18px; text-align:center; border-radius:12px; min-height:120px; display:flex; flex-direction:column; justify-content:center; gap:8px}
+  .tile h3{margin:0; font-size:16px; font-weight:700}
+  .tile p{margin:0; color:var(--muted); font-size:13px}
+
+  /* sections */
+  section{display:none; margin-top:18px}
+  section.active{display:block}
+
+  /* quiz */
+  .question{margin-bottom:12px; padding:12px; border-radius:12px; border:1px dashed var(--stroke); background:rgba(255,255,255,0.02)}
+  .opts{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .opts label{
+    padding:8px 10px; border-radius:10px; border:1px solid transparent; cursor:pointer;
+    background: rgba(255,255,255,0.02); font-weight:600;
+  }
+  .opts input{display:none}
+  .opts input:checked + span{
+    border:1px solid rgba(255,255,255,0.12); box-shadow: 0 6px 20px rgba(255,255,255,0.03);
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  }
+
+  /* result */
+  #result{margin-top:12px}
+  #result h3{margin:0 0 8px}
+  #resources a{color:#fff; text-decoration:underline}
+  .res-list{display:grid; gap:8px; margin-top:10px}
+
+  footer{position:fixed; left:0; right:0; bottom:16px; display:flex; justify-content:center; pointer-events:none}
+  .foot{pointer-events:auto; border-radius:999px; padding:10px 14px; background:var(--glass); border:1px solid var(--stroke); color:var(--muted); font-size:13px}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">NG</div>
+    <div>
+      <h1>NextGen Skills</h1>
+      <small>SDG 8 — Find skills, get work</small>
+    </div>
+  </div>
+
+  <nav>
+    <button class="nav-btn" data-aura="blue" data-link="home">Home</button>
+    <button class="nav-btn" data-aura="pink" data-link="quiz" id="navQuiz">Start Quiz</button>
+    <button class="nav-btn" data-aura="purple" data-link="motivation">Quotes</button>
+    <button class="nav-btn" data-aura="green" data-link="relax">Relax</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="active">
+    <div class="hero card">
+      <div>
+        <h2>Close the skills gap — discover a career that fits you</h2>
+        <p>Take a short quiz, get a quick result with plain-language reasons, and access simple resources to build the skills you need.</p>
+
+        <div class="cta">
+          <button class="big-btn" data-aura="pink" data-link="quiz">✨ Start the Quiz</button>
+          <button class="big-btn" data-aura="purple" data-link="motivation">💬 Motivation Wall</button>
+          <button class="big-btn" data-aura="green" data-link="relax">🎨 Relax & Draw</button>
+        </div>
+
+        <div style="margin-top:12px; color:var(--muted); font-size:13px">No judgement. Real suggestions. Just try it.</div>
+      </div>
+
+      <div class="card" style="height:100%">
+        <h3 style="margin-top:0">Why this helps</h3>
+        <p style="color:var(--muted)">When people know where their interests and strengths point, they can pick targeted skill programs (courses, internships) instead of guessing. That closes the gap between school and actual jobs.</p>
+
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+          <div class="tile card" style="flex:1; padding:12px">
+            <h3 style="margin:0">Fast quiz</h3>
+            <p style="margin:6px 0 0; color:var(--muted); font-size:13px">3–5 clicks → a clear role</p>
+          </div>
+          <div class="tile card" style="flex:1; padding:12px">
+            <h3 style="margin:0">Plain reasons</h3>
+            <p style="margin:6px 0 0; color:var(--muted); font-size:13px">Real explanation, not robotic text</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="card tile">
+        <h3>Quiz</h3>
+        <p>Get a role that matches your answers + resources to learn.</p>
+      </div>
+      <div class="card tile">
+        <h3>Motivation</h3>
+        <p>Short quotes to keep you going.</p>
+      </div>
+      <div class="card tile">
+        <h3>Relax</h3>
+        <p>Ambient music + drawing pad to reset.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="card">
+      <h2 style="margin:0 0 6px">Quick Career Quiz</h2>
+      <p style="margin:0 0 12px; color:var(--muted)">Choose the option that fits you best — honest answers give the best result.</p>
+
+      <div class="question">
+        <strong>1) Which subject excites you most?</strong>
+        <div class="opts">
+          <label><input type="radio" name="subject" value="science"><span>Science / health</span></label>
+          <label><input type="radio" name="subject" value="tech"><span>Technology / code</span></label>
+          <label><input type="radio" name="subject" value="art"><span>Art / design</span></label>
+          <label><input type="radio" name="subject" value="business"><span>Business / ideas</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>2) Do you prefer working in a group or alone?</strong>
+        <div class="opts">
+          <label><input type="radio" name="team" value="group"><span>Group / team</span></label>
+          <label><input type="radio" name="team" value="alone"><span>Alone / independent</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>3) What matters most to you at work?</strong>
+        <div class="opts">
+          <label><input type="radio" name="value" value="helping"><span>Helping people</span></label>
+          <label><input type="radio" name="value" value="creating"><span>Making/creating</span></label>
+          <label><input type="radio" name="value" value="solving"><span>Solving problems</span></label>
+          <label><input type="radio" name="value" value="leading"><span>Building or leading things</span></label>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+        <button id="submitQuiz" class="big-btn" style="padding:10px 14px" data-aura="pink">🔮 Get my result</button>
+        <button id="resetQ" class="big-btn" style="padding:10px 14px">↺ Reset</button>
+        <div style="margin-left:auto; color:var(--muted); align-self:center; font-size:13px">Takes ~10 seconds</div>
+      </div>
+
+      <div id="result" style="display:none; margin-top:14px" class="card">
+        <h3 id="careerTitle"></h3>
+        <p id="careerWhy" style="color:var(--muted)"></p>
+
+        <div id="resources" style="margin-top:10px">
+          <strong>Start learning:</strong>
+          <div class="res-list" id="resList"></div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+          <button id="learnMore" class="big-btn">📚 More Resources</button>
+          <button id="backHome" class="big-btn" data-aura="blue">🏠 Back Home</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTIVATION -->
+  <section id="motivation">
+    <div class="card">
+      <h2 style="margin:0 0 6px">Motivation Wall</h2>
+      <p style="margin:0 0 12px; color:var(--muted)">Quick lines that actually feel like someone cheering you on.</p>
+      <div id="quote" style="font-family:'Playfair Display', serif; font-size:22px; line-height:1.25">“Start small. Start now.”</div>
+      <div style="margin-top:10px; display:flex; gap:8px">
+        <button id="nextQ" class="big-btn">Next Quote</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELAX -->
+  <section id="relax">
+    <div class="card">
+      <h2 style="margin:0 0 6px">Relax & Create</h2>
+      <p style="margin:0 0 12px; color:var(--muted)">Play a calm loop and doodle. Reset first, then learn.</p>
+
+      <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap">
+        <button id="playMusic" class="big-btn">▶ Play ambient</button>
+        <button id="stopMusic" class="big-btn">⏸ Pause</button>
+        <button id="clearCanvas" class="big-btn">🧽 Clear</button>
+      </div>
+
+      <canvas id="doodle" style="width:100%; height:320px; border-radius:12px; border:1px dashed rgba(255,255,255,0.07)"></canvas>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">Built for SDG 8 • skills → jobs • vibe: aesthetic</div>
+</footer>
+
+<script>
+  /* ROUTER + AURA SWITCH */
+  const auraMap = {
+    blue: getComputedStyle(document.documentElement).getPropertyValue('--aura-blue'),
+    pink: getComputedStyle(document.documentElement).getPropertyValue('--aura-pink'),
+    purple: getComputedStyle(document.documentElement).getPropertyValue('--aura-purple'),
+    green: getComputedStyle(document.documentElement).getPropertyValue('--aura-green'),
+    yellow: getComputedStyle(document.documentElement).getPropertyValue('--aura-yellow'),
+  };
+
+  function setAura(name){
+    if(!name) return;
+    // CSS variable values include commas — set by using the original variable string
+    document.body.style.background = auraMap[name] || auraMap.blue;
+  }
+
+  function showSection(id){
+    document.querySelectorAll('main section').forEach(s=> s.id===id ? s.classList.add('active') : s.classList.remove('active'));
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  // nav and CTA wiring (buttons have data-link and data-aura)
+  document.querySelectorAll('[data-link]').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const link = btn.getAttribute('data-link');
+      const aura = btn.getAttribute('data-aura');
+      if(aura) setAura(aura);
+      showSection(link);
+      // update hash
+      history.pushState({page:link}, '', '#'+link);
+    });
+  });
+
+  // handle nav buttons too
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const link = b.getAttribute('data-link');
+      const aura = b.getAttribute('data-aura');
+      if(aura) setAura(aura);
+      showSection(link);
+      history.pushState({page:link}, '', '#'+link);
+    });
+  });
+
+  // popstate
+  window.addEventListener('popstate', (e)=>{
+    const p = (e.state && e.state.page) || location.hash.replace('#','') || 'home';
+    showSection(p);
+  });
+
+  // initial
+  const init = location.hash.replace('#','') || 'home';
+  showSection(init);
+  // keep default blue aura
+  setAura('blue');
+
+  /* QUIZ LOGIC: map answers to careers + resources */
+  const careers = {
+    doctor: {
+      title: 'Doctor (Health Professional)',
+      why: (r)=> `You like science and working with others, and helping people is important to you — that matches a healthcare path where teamwork, science knowledge and care matter.`,
+      resources: [
+        {t:'Basic biology & human anatomy (Khan Academy)', u:'https://www.khanacademy.org/science/health-and-medicine'},
+        {t:'How to start in medicine — overview', u:'https://www.medicalnewstoday.com/articles/how-to-become-a-doctor'},
+        {t:'YouTube: Becoming a doctor — steps & tips', u:'https://www.youtube.com/results?search_query=how+to+become+a+doctor'},
+        {t:'Free course: Introduction to human physiology', u:'https://www.coursera.org/search?query=human%20physiology'}
+      ]
+    },
+    webdev: {
+      title: 'Web Developer',
+      why: (r)=> `You like tech and solving problems, and you enjoy working independently — web dev lets you build things and learn by doing.`,
+      resources: [
+        {t:'Free coding basics (freeCodeCamp)', u:'https://www.freecodecamp.org/learn'},
+        {t:'JavaScript tutorials', u:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide'},
+        {t:'YouTube: beginner web dev playlist', u:'https://www.youtube.com/results?search_query=beginner+web+development+playlist'},
+        {t:'Intro HTML/CSS course', u:'https://www.codecademy.com/learn/paths/web-development' }
+      ]
+    },
+    designer: {
+      title: 'Designer / Visual Creator',
+      why: (r)=> `You like art and making things, and you care about how things look and feel — design careers let you create visual work and build a portfolio.`,
+      resources: [
+        {t:'Graphic design basics (Canva Learn)', u:'https://www.canva.com/learn/design-basics/'},
+        {t:'Adobe XD / Figma tutorials', u:'https://www.youtube.com/results?search_query=figma+tutorial+for+beginners'},
+        {t:'Portfolio tips for designers', u:'https://www.creativebloq.com/advice/portfolio-advice'},
+        {t:'Free course: Introduction to Graphic Design', u:'https://www.coursera.org/specializations/graphic-design'}
+      ]
+    },
+    engineer: {
+      title: 'Engineer / Problem Solver',
+      why: (r)=> `You like solving difficult problems and working with systems — engineering or technical roles let you apply logic, math and teamwork to build solutions.`,
+      resources: [
+        {t:'Intro to engineering concepts', u:'https://www.khanacademy.org/science/physics'},
+        {t:'Problem-solving & coding (CS basics)', u:'https://www.codecademy.com/learn/paths/computer-science'},
+        {t:'YouTube: what does an engineer do?', u:'https://www.youtube.com/results?search_query=what+is+engineering+career'},
+        {t:'Coursera: Intro to Engineering', u:'https://www.coursera.org/search?query=introduction%20to%20engineering'}
+      ]
+    },
+    entrepreneur: {
+      title: 'Business / Entrepreneur',
+      why: (r)=> `You like business ideas and leading things — entrepreneurship needs planning, communication and a willingness to try and learn from mistakes.`,
+      resources: [
+        {t:'Basics of starting a business', u:'https://www.sba.gov/business-guide'},
+        {t:'Marketing & basic finance (Coursera)', u:'https://www.coursera.org/search?query=entrepreneurship'},
+        {t:'YouTube: starting a small business', u:'https://www.youtube.com/results?search_query=how+to+start+a+business+for+beginners'},
+        {t:'LinkedIn Learning: entrepreneurship', u:'https://www.linkedin.com/learning/topics/entrepreneurship'}
+      ]
+    },
+    teacher: {
+      title: 'Teacher / Trainer',
+      why: (r)=> `You enjoy helping others and working with groups — teaching or training lets you explain ideas, guide learners, and make a direct impact.`,
+      resources: [
+        {t:'How to become a teacher', u:'https://www.educationcorner.com/how-to-become-a-teacher.html'},
+        {t:'Classroom management tips', u:'https://www.youtube.com/results?search_query=classroom+management+tips'},
+        {t:'Teaching skills course', u:'https://www.coursera.org/search?query=teaching%20skills'},
+        {t:'Volunteer teaching & practice', u:'https://www.organisational-volunteering.org/'}
+      ]
+    }
+  };
+
+  function pickCareer(answers){
+    // simple scoring
+    const s = {doctor:0, webdev:0, designer:0, engineer:0, entrepreneur:0, teacher:0};
+
+    if(answers.subject==='science') { s.doctor+=3; s.engineer+=1; s.teacher+=1; }
+    if(answers.subject==='tech') { s.webdev+=3; s.engineer+=2; s.entrepreneur+=1; }
+    if(answers.subject==='art') { s.designer+=3; s.entrepreneur+=1; s.teacher+=1; }
+    if(answers.subject==='business') { s.entrepreneur+=3; s.engineer+=1; s.teacher+=1; }
+
+    if(answers.team==='group'){ s.doctor+=1; s.teacher+=2; s.entrepreneur+=1; s.designer+=1; }
+    if(answers.team==='alone'){ s.webdev+=1; s.designer+=1; s.engineer+=1; }
+
+    if(answers.value==='helping'){ s.doctor+=2; s.teacher+=2; s.designer+=1; }
+    if(answers.value==='creating'){ s.designer+=2; s.webdev+=1; }
+    if(answers.value==='solving'){ s.engineer+=2; s.webdev+=1; }
+    if(answers.value==='leading'){ s.entrepreneur+=2; s.engineer+=1; }
+
+    // choose highest
+    const final = Object.entries(s).sort((a,b)=>b[1]-a[1])[0][0];
+    return careers[final] || careers.webdev;
+  }
+
+  // quiz submit
+  document.getElementById('submitQuiz').addEventListener('click', ()=>{
+    // change aura to pink when starting results (user asked)
+    setAura('pink');
+
+    const subject = document.querySelector('input[name="subject"]:checked');
+    const team = document.querySelector('input[name="team"]:checked');
+    const value = document.querySelector('input[name="value"]:checked');
+
+    if(!subject || !team || !value){
+      alert('Please answer all questions — honest answers give the best match.');
+      return;
+    }
+
+    const answers = {
+      subject: subject.value,
+      team: team.value,
+      value: value.value
+    };
+
+    const career = pickCareer(answers);
+
+    // natural-sounding result text (not robotic)
+    document.getElementById('careerTitle').textContent = career.title;
+    document.getElementById('careerWhy').textContent = career.why(answers);
+
+    // populate resources
+    const resList = document.getElementById('resList');
+    resList.innerHTML = '';
+    career.resources.forEach(r=>{
+      const a = document.createElement('a');
+      a.href = r.u; a.target = '_blank';
+      a.textContent = r.t;
+      const wrap = document.createElement('div');
+      wrap.innerHTML = '• ';
+      wrap.appendChild(a);
+      resList.appendChild(wrap);
+    });
+
+    document.getElementById('result').style.display = 'block';
+  });
+
+  document.getElementById('resetQ').addEventListener('click', ()=>{
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(i=>i.checked=false);
+    document.getElementById('result').style.display = 'none';
+  });
+
+  document.getElementById('backHome').addEventListener('click', ()=> {
+    setAura('blue');
+    showSection('home');
+  });
+
+  // "More resources" provides extra search + videos tailored to the career
+  document.getElementById('learnMore').addEventListener('click', ()=>{
+    const job = document.getElementById('careerTitle').textContent.toLowerCase();
+    // open a YouTube & Google search in new tabs for deeper learning (user can close)
+    const yt = `https://www.youtube.com/results?search_query=`;
+    const g = `https://www.google.com/search?q=`;
+    window.open(yt, '_blank');
+    window.open(g, '_blank');
+  });
+
+  /* QUOTES (simple) */
+  const quotes = [
+    "Start small. Learn a little every day.",
+    "Skills beat luck when you keep practicing.",
+    "Try one project — you'll learn faster than you think.",
+    "Progress > perfection. Do one tiny thing today.",
+    "Talk to one person in the field — real advice > guessing."
+  ];
+  const quoteEl = document.getElementById('quote');
+  let qi = 0;
+  document.getElementById('nextQ').addEventListener('click', ()=> {
+    qi = (qi+1) % quotes.length;
+    quoteEl.textContent = quotes[qi];
+    setAura('purple');
+  });
+
+  /* RELAX: tiny ambient + canvas */
+  let audioCtx, osc, playing=false;
+  document.getElementById('playMusic').addEventListener('click', ()=> {
+    if(playing) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.value=220;
+    g.gain.value=0.02;
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start();
+    playing=true;
+    setAura('green');
+  });
+  document.getElementById('stopMusic').addEventListener('click', ()=> {
+    if(!playing) return;
+    try{ osc.stop(); audioCtx.close(); }catch(e){}
+    playing=false;
+  });
+
+  // simple drawing canvas
+  const canvas = document.getElementById('doodle');
+  const ctx = canvas.getContext('2d');
+  function fitCanvas(){
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * devicePixelRatio;
+    canvas.height = rect.height * devicePixelRatio;
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+    ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=4; ctx.strokeStyle='#ffffff';
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  let drawing=false, last=null;
+  function pointerPos(e){
+    const r = canvas.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return {x,y};
+  }
+  canvas.addEventListener('mousedown', e=>{ drawing=true; last=pointerPos(e); });
+  canvas.addEventListener('mousemove', e=>{ if(!drawing) return; const p=pointerPos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
+  canvas.addEventListener('mouseup', ()=>{ drawing=false; });
+  canvas.addEventListener('touchstart', e=>{ drawing=true; last=pointerPos(e); }, {passive:true});
+  canvas.addEventListener('touchmove', e=>{ if(!drawing) return; const p=pointerPos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; }, {passive:true});
+  canvas.addEventListener('touchend', ()=>{ drawing=false; });
+
+  document.getElementById('clearCanvas').addEventListener('click', ()=> {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  });
+
+  // small UX: clicking Start Quiz nav should set aura to pink and show quiz
+  document.getElementById('navQuiz').addEventListener('click', ()=> {
+    setAura('pink');
+    showSection('quiz');
+  });
+
+  // friendly tip: the aura changes whenever you click buttons that have data-aura set
+  // (we already wire those above)
+
+</script>
+</body>
+</html><script src="" />
